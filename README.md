@@ -1,16 +1,35 @@
-# React + Vite
+# Sports Data Extractor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React dashboard that pulls NFL and NCAAF data from the [BallDontLie](https://www.balldontlie.io) API and exports it as JSON or CSV. No backend: everything runs in the browser.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Two leagues:** NFL and NCAAF. Endpoints: teams, players, games, stats, season stats, team stats, player stats, standings, rankings, conferences and player injuries.
+- **Quick Query:** one request, with optional date filters.
+- **Historical Bulk:** pulls several seasons in one run. It waits 12 seconds between uncached requests to stay inside the API rate limit, and skips seasons that are already cached.
+- **Local cache:** responses are stored in the browser (`localStorage`), so a repeat query costs no API call. The dashboard shows the cache size and can clear it.
+- **Export:** download the result as JSON or CSV.
+- **API key memory:** your key is saved in the browser, never sent anywhere except the API.
 
-## React Compiler
+## Run
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
+```
 
-## Expanding the ESLint configuration
+Paste your BallDontLie API key into the **API Key** field, choose a league and an endpoint, then run a query.
 
-If you are developing a production application, I recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Docs
+
+- [`usage.md`](usage.md): full user guide, step by step
+- [`dashboard.md`](dashboard.md): what each part of the dashboard does
+
+## Stack
+
+React, Vite, Tailwind CSS.
+
+---
+
+Built by [viabolat](https://www.viabolat.com): automation repair and reliability.
